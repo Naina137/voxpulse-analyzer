@@ -953,6 +953,37 @@ export function App() {
               <StressGauge breakdown={liveBreakdown} />
             </div>
 
+            {baseline && (
+              <div className="delta-strip">
+                <div className="delta-item">
+                  Pulse vs Base
+                  <strong style={{ color: activeBpm - baseline.meanBpm >= 10 ? '#fda4af' : '#6ee7b7' }}>
+                    {activeBpm - baseline.meanBpm >= 0 ? '+' : ''}
+                    {Math.round(activeBpm - baseline.meanBpm)} BPM
+                  </strong>
+                </div>
+                <div className="delta-item">
+                  Pitch vs Base
+                  <strong style={{ color: 'var(--cyan)' }}>
+                    {audio.pitchHz > 0 && baseline.meanPitchHz > 0
+                      ? `${audio.pitchHz - baseline.meanPitchHz >= 0 ? '+' : ''}${Math.round(((audio.pitchHz - baseline.meanPitchHz) / baseline.meanPitchHz) * 100)}%`
+                      : '0%'}
+                  </strong>
+                </div>
+                <div className="delta-item">
+                  Tremor vs Base
+                  <strong style={{ color: '#c4b5fd' }}>
+                    {audio.microTremorIndex - baseline.meanMicroTremor >= 0 ? '+' : ''}
+                    {Math.round(audio.microTremorIndex - baseline.meanMicroTremor)}%
+                  </strong>
+                </div>
+                <div className="delta-item">
+                  HNR Clarity
+                  <strong style={{ color: '#fcd34d' }}>{audio.hnrDb} dB</strong>
+                </div>
+              </div>
+            )}
+
             <div className="transcript-box">
               <div style={{ display: 'flex', justifyContent: 'space-between', marginBottom: 6 }}>
                 <strong style={{ fontSize: '0.8rem' }}>Live Transcript & Verbal Credibility Markers</strong>
@@ -984,6 +1015,21 @@ export function App() {
           </div>
         </div>
       )}
+
+      <div className="guide-footer">
+        <div className="guide-card" style={{ borderColor: 'rgba(34,211,238,0.28)' }}>
+          <h3 style={{ color: 'var(--cyan)' }}>🎙️ 7 Vocal Tone Biomarkers</h3>
+          Measures Pitch F0, Jitter, Amplitude Shimmer, HNR Clarity, 8–14 Hz Micro-Tremor, Speaking Cadence, and 24-band FFT Spectrum directly in your browser.
+        </div>
+        <div className="guide-card" style={{ borderColor: 'rgba(16,185,129,0.28)' }}>
+          <h3 style={{ color: 'var(--emerald)' }}>📷 Optical Pulse & Motion</h3>
+          Tracks forehead/cheek skin ROI via CHROM rPPG (48–165 BPM), lower-face micro-tension, and blink spikes—plus optional Bluetooth HR strap support.
+        </div>
+        <div className="guide-card" style={{ borderColor: 'rgba(245,158,11,0.28)' }}>
+          <h3 style={{ color: 'var(--amber)' }}>🔒 100% Private & Local</h3>
+          Zero audio, video, or biometric telemetry leaves your device. Export detailed JSON session reports locally anytime.
+        </div>
+      </div>
     </div>
   );
 }

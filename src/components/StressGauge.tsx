@@ -34,11 +34,34 @@ export const StressGauge: React.FC<StressGaugeProps> = ({ breakdown }) => {
   const filledLength = (breakdown.overallScore / 100) * arcLength;
 
   const bars = [
-    { label: 'Cardiovascular Arousal (HR / HRV)', value: breakdown.cardiovascularScore },
-    { label: 'Vocal Tone Stress (Pitch, Jitter, Shimmer & Tremor)', value: breakdown.vocalScore },
-    { label: 'Cognitive Load (Delay, Pauses & Verbal Markers)', value: breakdown.cognitiveLoadScore },
-    { label: 'Motor & Facial Micro-Tension', value: breakdown.motorTensionScore },
+    {
+      label: 'Cardiovascular Arousal (HR / HRV)',
+      value: breakdown.cardiovascularScore,
+      gradient: 'linear-gradient(90deg, #fb7185, #f43f5e)',
+    },
+    {
+      label: 'Vocal Tone Stress (Pitch, Jitter, Shimmer & Tremor)',
+      value: breakdown.vocalScore,
+      gradient: 'linear-gradient(90deg, #22d3ee, #f59e0b)',
+    },
+    {
+      label: 'Cognitive Load (Delay, Pauses & Verbal Markers)',
+      value: breakdown.cognitiveLoadScore,
+      gradient: 'linear-gradient(90deg, #818cf8, #c084fc)',
+    },
+    {
+      label: 'Motor & Facial Micro-Tension',
+      value: breakdown.motorTensionScore,
+      gradient: 'linear-gradient(90deg, #34d399, #10b981)',
+    },
   ];
+
+  const bandPills = [
+    { id: 'calm', label: '0–25% Calm', color: '#10b981' },
+    { id: 'moderate', label: '26–47% Mild', color: '#22d3ee' },
+    { id: 'elevated', label: '48–71% Elevated', color: '#f59e0b' },
+    { id: 'high', label: '72–100% High', color: '#f43f5e' },
+  ] as const;
 
   return (
     <div>
@@ -112,11 +135,31 @@ export const StressGauge: React.FC<StressGaugeProps> = ({ breakdown }) => {
           >
             {breakdown.summaryLabel}
           </div>
-          <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.45 }}>
+          <div style={{ fontSize: '0.82rem', color: 'var(--text-muted)', lineHeight: 1.45, marginBottom: 8 }}>
             Measured against your own calibrated baseline. Signal quality:{' '}
             <strong style={{ color: 'var(--text)', fontFamily: 'var(--font-mono)' }}>
               {breakdown.signalConfidence}%
             </strong>
+          </div>
+
+          <div className="band-legend-row">
+            {bandPills.map((b) => {
+              const active = breakdown.band === b.id;
+              return (
+                <span
+                  key={b.id}
+                  className="band-pill"
+                  style={{
+                    borderColor: active ? b.color : 'rgba(148,163,184,0.2)',
+                    background: active ? `${b.color}24` : 'rgba(15,22,36,0.6)',
+                    color: active ? b.color : 'var(--text-dim)',
+                    fontWeight: active ? 700 : 500,
+                  }}
+                >
+                  {b.label}
+                </span>
+              );
+            })}
           </div>
         </div>
       </div>
@@ -126,7 +169,7 @@ export const StressGauge: React.FC<StressGaugeProps> = ({ breakdown }) => {
         className="tone-verdict-card"
         style={{
           borderColor: `${tColor}55`,
-          background: `linear-gradient(135deg, ${tColor}14, rgba(15, 22, 36, 0.9))`,
+          background: `linear-gradient(135deg, ${tColor}16, rgba(15, 22, 36, 0.92))`,
         }}
       >
         <div className="tone-verdict-header">
@@ -154,7 +197,7 @@ export const StressGauge: React.FC<StressGaugeProps> = ({ breakdown }) => {
             className="bar-fill"
             style={{
               width: `${breakdown.toneVerdict.truthConsistencyPct}%`,
-              backgroundColor: tColor,
+              background: `linear-gradient(90deg, ${tColor}, #22d3ee)`,
             }}
           />
         </div>
@@ -169,20 +212,17 @@ export const StressGauge: React.FC<StressGaugeProps> = ({ breakdown }) => {
       </div>
 
       <div className="subscore-list">
-        {bars.map((item) => {
-          const c = item.value >= 70 ? '#f43f5e' : item.value >= 45 ? '#f59e0b' : '#22d3ee';
-          return (
-            <div key={item.label} className="subscore-item">
-              <div className="subscore-top">
-                <span style={{ color: 'var(--text-muted)' }}>{item.label}</span>
-                <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{item.value}%</span>
-              </div>
-              <div className="bar-track">
-                <div className="bar-fill" style={{ width: `${item.value}%`, backgroundColor: c }} />
-              </div>
+        {bars.map((item) => (
+          <div key={item.label} className="subscore-item">
+            <div className="subscore-top">
+              <span style={{ color: 'var(--text-muted)' }}>{item.label}</span>
+              <span style={{ fontFamily: 'var(--font-mono)', fontWeight: 600 }}>{item.value}%</span>
             </div>
-          );
-        })}
+            <div className="bar-track">
+              <div className="bar-fill" style={{ width: `${item.value}%`, background: item.gradient }} />
+            </div>
+          </div>
+        ))}
       </div>
     </div>
   );

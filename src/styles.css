@@ -620,3 +620,65 @@ textarea {
   border-radius: 12px;
   padding: 10px 12px;
 }
+
+/* Band Legend & Baseline Delta Strip */
+.band-legend-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.band-pill {
+  font-family: var(--font-mono);
+  font-size: 0.68rem;
+  padding: 2px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+}
+
+.delta-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+  gap: 8px;
+  margin-top: 12px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.08), rgba(34, 211, 238, 0.06));
+  border: 1px solid rgba(34, 211, 238, 0.25);
+}
+
+.delta-item {
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  color: var(--text-muted);
+}
+
+.delta-item strong {
+  display: block;
+  font-size: 0.86rem;
+  color: var(--text);
+  margin-top: 2px;
+}
+
+.guide-footer {
+  margin-top: 18px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+}
+
+.guide-card {
+  padding: 13px 15px;
+  border-radius: 14px;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  font-size: 0.8rem;
+  line-height: 1.48;
+  color: var(--text-muted);
+}
+
+.guide-card h3 {
+  margin: 0 0 6px;
+  font-size: 0.86rem;
+  color: var(--text);
+}
