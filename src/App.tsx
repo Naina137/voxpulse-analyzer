@@ -562,7 +562,7 @@ export function App() {
             <Activity size={22} />
           </div>
           <div>
-            <h1 className="brand-title">VeriPulse Vocal Tone & Biofeedback Analyzer</h1>
+            <h1 className="brand-title">VoxPulse Vocal Tone & Biofeedback Analyzer</h1>
             <p className="brand-sub">
               Voice Pitch, Shimmer, 8–14 Hz Micro-Tremor, Cadence & HNR + Camera rPPG + BLE Heart Rate
             </p>
@@ -601,7 +601,7 @@ export function App() {
         <ShieldAlert size={18} style={{ flexShrink: 0, marginTop: 1, color: 'var(--cyan)' }} />
         <div>
           <strong>Honest Science Note:</strong> Voice tone analysis cannot prove 100% truth vs. lie on its own.
-          VeriPulse analyzes <strong>7 real vocal biomarkers</strong> (pitch shift, jitter, shimmer, HNR clarity, 8–14 Hz micro-tremor, speaking cadence & hesitation delay) alongside pulse/facial tension against your own baseline as a{' '}
+          VoxPulse analyzes <strong>7 real vocal biomarkers</strong> (pitch shift, jitter, shimmer, HNR clarity, 8–14 Hz micro-tremor, speaking cadence & hesitation delay) alongside pulse/facial tension against your own baseline as a{' '}
           <strong>probabilistic credibility & stress indicator</strong>.
         </div>
       </div>
@@ -864,7 +864,7 @@ export function App() {
               <div>
                 <p style={{ fontSize: '0.85rem', color: 'var(--text-muted)', marginTop: 0, lineHeight: 1.5 }}>
                   First, enable your camera & mic (or Demo Mode). Then run a quick{' '}
-                  <strong style={{ color: 'var(--text)' }}>14-second Baseline Calibration</strong> so VeriPulse learns{' '}
+                  <strong style={{ color: 'var(--text)' }}>14-second Baseline Calibration</strong> so VoxPulse learns{' '}
                   <em>your</em> calm voice pitch, shimmer, micro-tremor, and cadence before judging tone shifts.
                 </p>
 

@@ -1,6 +1,6 @@
 <div align="center">
 
-# 💓 VeriPulse — Vocal Tone, Stress & Biofeedback Analyzer
+# 💓 VoxPulse — Vocal Tone, Stress & Biofeedback Analyzer
 
 **Real-Time Multi-Signal Vocal Stress, Optical Pulse (rPPG), Cognitive Load & Biofeedback Dashboard**
 
@@ -20,13 +20,13 @@
 >
 > No smartphone, webcam, or voice analyzer can **prove** truth vs. deception with 100% certainty. Even clinical polygraphs measure physiological arousal rather than "lies" directly.
 >
-> **VeriPulse** is designed as a **transparent stress, vocal-tension, and cognitive-load biofeedback tool** (for wellness self-awareness, interview preparation, and bluff-challenge games)—**not** for legal, medical, employment, or high-stakes investigative decisions.
+> **VoxPulse** is designed as a **transparent stress, vocal-tension, and cognitive-load biofeedback tool** (for wellness self-awareness, interview preparation, and bluff-challenge games)—**not** for legal, medical, employment, or high-stakes investigative decisions.
 
 ---
 
-## ✨ What Makes VeriPulse Real & Useful?
+## ✨ What Makes VoxPulse Real & Useful?
 
-Instead of random outputs, VeriPulse first records a **14-second Personal Baseline Calibration** (learning *your* calm resting heart rate, HRV, voice pitch, jitter, shimmer, micro-tremor, cadence, and facial movement) and then evaluates live answers using **Z-score deviations** across four independent channels:
+Instead of random outputs, VoxPulse first records a **14-second Personal Baseline Calibration** (learning *your* calm resting heart rate, HRV, voice pitch, jitter, shimmer, micro-tremor, cadence, and facial movement) and then evaluates live answers using **Z-score deviations** across four independent channels:
 
 ```mermaid
 flowchart LR
@@ -70,7 +70,7 @@ flowchart LR
 ## 🗂️ Project Structure
 
 ```text
-veripulse-analyzer/
+voxpulse-analyzer/
 ├── index.html
 ├── package.json
 ├── src/

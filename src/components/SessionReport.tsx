@@ -44,7 +44,7 @@ export const SessionReport: React.FC<SessionReportProps> = ({
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `veripulse-report-${Date.now()}.json`;
+    a.download = `voxpulse-report-${Date.now()}.json`;
     a.click();
     URL.revokeObjectURL(url);
   };
