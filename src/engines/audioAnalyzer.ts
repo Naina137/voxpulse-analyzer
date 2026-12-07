@@ -95,6 +95,7 @@ export class AudioStressAnalyzer {
         responseLatencyMs: null,
         hesitationPauses: 0,
         waveform: new Array(48).fill(0),
+        spectrum: new Array(24).fill(0),
       };
     }
 
@@ -227,11 +228,26 @@ export class AudioStressAnalyzer {
     }
     const spectralCentroidHz = magSum > 1e-8 && rawSpeaking ? weightedSum / magSum : 0;
 
-    // 6. Downsampled waveform
+    // 6. Downsampled waveform & 24-band vocal frequency spectrum (80 Hz .. 4000 Hz)
     const waveform: number[] = [];
     const stride = Math.floor(this.timeBuf.length / 48);
     for (let i = 0; i < 48; i++) {
       waveform.push(this.timeBuf[i * stride] ?? 0);
+    }
+
+    const spectrum: number[] = [];
+    const minSpecBin = Math.max(1, Math.floor(80 / binHz));
+    const maxSpecBin = Math.min(this.freqBuf.length - 1, Math.floor(4000 / binHz));
+    const bandWidth = Math.max(1, Math.floor((maxSpecBin - minSpecBin) / 24));
+    for (let b = 0; b < 24; b++) {
+      const startB = minSpecBin + b * bandWidth;
+      const endB = Math.min(maxSpecBin, startB + bandWidth);
+      let peakDb = -95;
+      for (let k = startB; k <= endB; k++) {
+        if (this.freqBuf[k] > peakDb) peakDb = this.freqBuf[k];
+      }
+      const norm = Math.min(1, Math.max(0, (peakDb + 85) / 60));
+      spectrum.push(Number(norm.toFixed(2)));
     }
 
     const responseLatencyMs =
@@ -254,6 +270,7 @@ export class AudioStressAnalyzer {
       responseLatencyMs,
       hesitationPauses: this.hesitationPauses,
       waveform,
+      spectrum,
     };
   }
 

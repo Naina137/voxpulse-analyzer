@@ -29,7 +29,6 @@ export const SparklineCanvas: React.FC<LineChartProps> = ({
     const h = canvas.height;
     ctx.clearRect(0, 0, w, h);
 
-    // Center reference line
     ctx.strokeStyle = 'rgba(148, 163, 184, 0.16)';
     ctx.lineWidth = 1;
     ctx.beginPath();
@@ -62,6 +61,57 @@ export const SparklineCanvas: React.FC<LineChartProps> = ({
       ctx.fill();
     }
   }, [data, color, min, max, fill]);
+
+  return (
+    <canvas
+      ref={canvasRef}
+      width={320}
+      height={height}
+      style={{ width: '100%', height: `${height}px`, display: 'block' }}
+    />
+  );
+};
+
+interface SpectrumBarProps {
+  bins: number[];
+  height?: number;
+}
+
+export const SpectrumBarCanvas: React.FC<SpectrumBarProps> = ({ bins, height = 68 }) => {
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+
+  useEffect(() => {
+    const canvas = canvasRef.current;
+    if (!canvas) return;
+    const ctx = canvas.getContext('2d');
+    if (!ctx) return;
+
+    const w = canvas.width;
+    const h = canvas.height;
+    ctx.clearRect(0, 0, w, h);
+
+    if (bins.length === 0) return;
+
+    const grad = ctx.createLinearGradient(0, h, 0, 0);
+    grad.addColorStop(0, '#22d3ee');
+    grad.addColorStop(0.45, '#10b981');
+    grad.addColorStop(0.78, '#f59e0b');
+    grad.addColorStop(1, '#f43f5e');
+
+    const gap = 3;
+    const barW = Math.max(4, (w - gap * (bins.length - 1)) / bins.length);
+
+    bins.forEach((v, i) => {
+      const clamped = Math.min(1, Math.max(0.04, v));
+      const barH = clamped * (h - 6);
+      const x = i * (barW + gap);
+      const y = h - barH;
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.roundRect(x, y, barW, barH, 3);
+      ctx.fill();
+    });
+  }, [bins]);
 
   return (
     <canvas

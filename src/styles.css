@@ -581,3 +581,42 @@ textarea {
   border: 1px solid rgba(244, 63, 94, 0.42);
   color: #fda4af;
 }
+
+/* Colorful Metric Card Accents & Spectrum Box */
+.metric-card.accent-cyan {
+  border-color: rgba(34, 211, 238, 0.35);
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.08), var(--bg-card));
+}
+
+.metric-card.accent-amber {
+  border-color: rgba(245, 158, 11, 0.35);
+  background: linear-gradient(180deg, rgba(245, 158, 11, 0.08), var(--bg-card));
+}
+
+.metric-card.accent-violet {
+  border-color: rgba(167, 139, 250, 0.38);
+  background: linear-gradient(180deg, rgba(167, 139, 250, 0.09), var(--bg-card));
+}
+
+.metric-card.accent-indigo {
+  border-color: rgba(129, 140, 248, 0.38);
+  background: linear-gradient(180deg, rgba(129, 140, 248, 0.09), var(--bg-card));
+}
+
+.metric-card.accent-rose {
+  border-color: rgba(244, 63, 94, 0.38);
+  background: linear-gradient(180deg, rgba(244, 63, 94, 0.09), var(--bg-card));
+}
+
+.metric-card.accent-emerald {
+  border-color: rgba(16, 185, 129, 0.38);
+  background: linear-gradient(180deg, rgba(16, 185, 129, 0.09), var(--bg-card));
+}
+
+.chart-box-full {
+  grid-column: 1 / -1;
+  background: linear-gradient(180deg, rgba(34, 211, 238, 0.05), var(--bg-card));
+  border: 1px solid rgba(34, 211, 238, 0.25);
+  border-radius: 12px;
+  padding: 10px 12px;
+}

@@ -19,6 +19,7 @@ export interface AudioMetrics {
   responseLatencyMs: number | null;
   hesitationPauses: number;
   waveform: number[];
+  spectrum: number[]; // 24 normalized FFT bands (0..1)
 }
 
 export interface RoiBox {

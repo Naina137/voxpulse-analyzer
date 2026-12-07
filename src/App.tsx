@@ -26,7 +26,7 @@ import {
   QUESTION_PACKS,
 } from './engines/stressScorer';
 import { VisionStressAnalyzer } from './engines/visionAnalyzer';
-import { SparklineCanvas } from './components/SignalCharts';
+import { SparklineCanvas, SpectrumBarCanvas } from './components/SignalCharts';
 import { StressGauge } from './components/StressGauge';
 import { SessionReport } from './components/SessionReport';
 import type {
@@ -57,6 +57,7 @@ const INITIAL_AUDIO: AudioMetrics = {
   responseLatencyMs: null,
   hesitationPauses: 0,
   waveform: new Array(48).fill(0),
+  spectrum: new Array(24).fill(0),
 };
 
 const INITIAL_VISION: VisionMetrics = {
@@ -257,6 +258,10 @@ export function App() {
           const motion = Math.round(6 + (arousal / 100) * 28 + Math.abs(Math.sin(t * 2)) * 4);
           const tension = Math.round(8 + (arousal / 100) * 38);
           const wf = Array.from({ length: 48 }, (_, i) => Math.sin(t * 9 + i * 0.35) * (0.12 + arousal / 220));
+          const spectrum = Array.from({ length: 24 }, (_, i) => {
+            const bell = Math.exp(-((i - (4 + (arousal / 100) * 10)) ** 2) / 36);
+            return Number(Math.min(1, Math.max(0.06, bell * (0.32 + (arousal / 100) * 0.65) + Math.abs(Math.sin(t * 6 + i)) * 0.12)).toFixed(2));
+          });
           const rppgWf = Array.from({ length: 64 }, (_, i) => Math.sin((bpm / 60) * 2 * Math.PI * (t + i / 30)));
 
           nextAudio = {
@@ -274,6 +279,7 @@ export function App() {
             responseLatencyMs: arousal > 55 ? 2150 : 680,
             hesitationPauses: arousal > 60 ? 2 : 0,
             waveform: wf,
+            spectrum,
           };
 
           nextVision = {
@@ -741,43 +747,45 @@ export function App() {
             </div>
 
             <div className="metric-grid">
-              <div className="metric-card">
+              <div className="metric-card accent-cyan">
                 <div className="metric-label">
                   <span>Voice Pitch</span>
-                  <span>Hz</span>
+                  <span style={{ color: 'var(--cyan)' }}>Hz</span>
                 </div>
-                <div className="metric-value">{audio.pitchHz > 0 ? `${audio.pitchHz} Hz` : '—'}</div>
+                <div className="metric-value" style={{ color: 'var(--cyan)' }}>
+                  {audio.pitchHz > 0 ? `${audio.pitchHz} Hz` : '—'}
+                </div>
                 <div className="metric-delta">
                   {baseline ? `Base: ${Math.round(baseline.meanPitchHz)} Hz` : `Var: ±${audio.pitchVarianceHz} Hz`}
                 </div>
               </div>
 
-              <div className="metric-card">
+              <div className="metric-card accent-amber">
                 <div className="metric-label">
                   <span>Jitter / Shimmer</span>
-                  <span>%</span>
+                  <span style={{ color: 'var(--amber)' }}>%</span>
                 </div>
-                <div className="metric-value">
+                <div className="metric-value" style={{ color: '#fcd34d' }}>
                   {audio.pitchJitterPct}% / {audio.shimmerPct}%
                 </div>
                 <div className="metric-delta">Pitch & amplitude tremor</div>
               </div>
 
-              <div className="metric-card">
+              <div className="metric-card accent-violet">
                 <div className="metric-label">
                   <span>Micro-Tremor</span>
-                  <span>8–14Hz</span>
+                  <span style={{ color: '#c4b5fd' }}>8–14Hz</span>
                 </div>
-                <div className="metric-value">{audio.microTremorIndex}%</div>
+                <div className="metric-value" style={{ color: '#c4b5fd' }}>{audio.microTremorIndex}%</div>
                 <div className="metric-delta">HNR clarity: {audio.hnrDb} dB</div>
               </div>
 
-              <div className="metric-card">
+              <div className="metric-card accent-indigo">
                 <div className="metric-label">
                   <span>Cadence & Delay</span>
-                  <span>syll/s</span>
+                  <span style={{ color: 'var(--indigo)' }}>syll/s</span>
                 </div>
-                <div className="metric-value">{audio.syllableRatePerSec} /s</div>
+                <div className="metric-value" style={{ color: '#a5b4fc' }}>{audio.syllableRatePerSec} /s</div>
                 <div className="metric-delta">
                   Delay:{' '}
                   {audio.responseLatencyMs !== null ? `${(audio.responseLatencyMs / 1000).toFixed(2)}s` : '—'} • Pauses:{' '}
@@ -785,21 +793,21 @@ export function App() {
                 </div>
               </div>
 
-              <div className="metric-card">
+              <div className="metric-card accent-rose">
                 <div className="metric-label">
                   <span>Heart Rate</span>
-                  <span>{ble.connected ? 'BLE' : 'rPPG'}</span>
+                  <span style={{ color: '#fda4af' }}>{ble.connected ? 'BLE' : 'rPPG'}</span>
                 </div>
-                <div className="metric-value">{activeBpm} BPM</div>
+                <div className="metric-value" style={{ color: '#fda4af' }}>{activeBpm} BPM</div>
                 <div className="metric-delta">HRV: {activeHrv} ms</div>
               </div>
 
-              <div className="metric-card">
+              <div className="metric-card accent-emerald">
                 <div className="metric-label">
                   <span>Facial Tension</span>
-                  <span>Blink</span>
+                  <span style={{ color: 'var(--emerald)' }}>Blink</span>
                 </div>
-                <div className="metric-value">{vision.facialTensionIndex}%</div>
+                <div className="metric-value" style={{ color: '#6ee7b7' }}>{vision.facialTensionIndex}%</div>
                 <div className="metric-delta">Blink: {vision.blinkRatePerMin}/min</div>
               </div>
             </div>
@@ -823,6 +831,16 @@ export function App() {
                   </span>
                 </div>
                 <SparklineCanvas data={audio.waveform} color="#22d3ee" min={-0.35} max={0.35} />
+              </div>
+
+              <div className="chart-box-full">
+                <div className="chart-header">
+                  <span>Live Vocal Frequency Spectrum (80 Hz – 4000 Hz)</span>
+                  <span style={{ fontFamily: 'var(--font-mono)', color: 'var(--amber)' }}>
+                    Centroid: {audio.spectralCentroidHz > 0 ? `${audio.spectralCentroidHz} Hz` : '—'}
+                  </span>
+                </div>
+                <SpectrumBarCanvas bins={audio.spectrum} height={58} />
               </div>
             </div>
           </div>
