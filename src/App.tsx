@@ -1030,6 +1030,36 @@ export function App() {
           Zero audio, video, or biometric telemetry leaves your device. Export detailed JSON session reports locally anytime.
         </div>
       </div>
+
+      <footer className="author-footer">
+        <div className="author-info">
+          <span className="author-dot" />
+          <span>
+            Built by <strong>Naina Kumari</strong> • Acoustic DSP &amp; Biofeedback Engineering
+          </span>
+        </div>
+        <div className="author-links">
+          <a
+            className="author-link linkedin"
+            href="https://www.linkedin.com/in/naina-kumari-06373132b"
+            target="_blank"
+            rel="noreferrer"
+          >
+            LinkedIn
+          </a>
+          <a
+            className="author-link github"
+            href="https://github.com/Naina137"
+            target="_blank"
+            rel="noreferrer"
+          >
+            GitHub
+          </a>
+          <a className="author-link email" href="mailto:nainaguptaias407@gmail.com">
+            Email
+          </a>
+        </div>
+      </footer>
     </div>
   );
 }
