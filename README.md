@@ -193,6 +193,22 @@ Runs `tsc --noEmit && vite build` to output an optimized static bundle in `dist/
 
 ---
 
+## ☁️ Deploy on Render (1-Click Blueprint or Static Site)
+
+Because **VoxPulse** uses Camera (`getUserMedia`), Microphone (Web Audio), and Web Bluetooth, deploying to **Render** automatically provides **HTTPS**, enabling full sensor access on both desktop and mobile browsers.
+
+[![Deploy to Render](https://render.com/images/deploy-to-render-button.svg)](https://render.com/deploy?repo=https://github.com/Naina137/voxpulse-analyzer)
+
+### Manual Render Static Site Settings
+1. Go to **Render Dashboard → New → Static Site** (or **New → Blueprint** using [`render.yaml`](./render.yaml)).
+2. Connect repository **`Naina137/voxpulse-analyzer`** (`main` branch).
+3. Set:
+   - **Build Command:** `npm install --include=dev && npm run build`
+   - **Publish Directory:** `dist`
+4. Click **Create Static Site** — your live HTTPS app will be ready in ~1–2 minutes!
+
+---
+
 ## 👩‍💻 Author
 
 <table border="0">
