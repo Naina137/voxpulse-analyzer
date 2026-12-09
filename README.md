@@ -211,31 +211,20 @@ Because **VoxPulse** uses Camera (`getUserMedia`), Microphone (Web Audio), and W
 
 ## 👩‍💻 Author
 
-<table border="0">
-  <tr>
-    <td width="130" align="center" valign="top">
-      <img src="https://github.com/Naina137.png" width="110" style="border-radius: 50%; border: 3px solid #22d3ee;" alt="Naina Kumari" />
-    </td>
-    <td>
-      <h3 style="margin-top:0; color:#22d3ee;">Naina Kumari</h3>
-      <p><em>AI Systems Developer • Computer Vision & Acoustic Signal Processing</em></p>
-      <p>
-        Building real-time, privacy-first web and edge-AI applications combining acoustic DSP, optical rPPG biometrics, and interactive data visualization.
-      </p>
-      <p>
-        <a href="https://www.linkedin.com/in/naina-kumari-06373132b">
-          <img src="https://img.shields.io/badge/LinkedIn-Naina_Kumari-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />
-        </a>
-        &nbsp;
-        <a href="https://github.com/Naina137">
-          <img src="https://img.shields.io/badge/GitHub-Naina137-181717?style=for-the-badge&logo=github&logoColor=white" alt="GitHub" />
-        </a>
-        &nbsp;
-        <a href="mailto:nainaguptaias407@gmail.com">
-          <img src="https://img.shields.io/badge/Email-nainaguptaias407@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white" alt="Email" />
-        </a>
-      </p>
-    </td>
-  </tr>
-</table>
+<div align="center">
+
+<img src="https://avatars.githubusercontent.com/Naina137?s=240" width="120" height="120" alt="Naina Kumari" />
+
+### **Naina Kumari**
+*AI Systems Developer • Computer Vision & Acoustic Signal Processing*
+
+Building real-time, privacy-first web and edge-AI applications combining acoustic DSP, optical rPPG biometrics, and interactive data visualization.
+
+[![LinkedIn](https://img.shields.io/badge/LinkedIn-Naina_Kumari-0A66C2?style=for-the-badge&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/naina-kumari-06373132b)
+&nbsp;
+[![GitHub](https://img.shields.io/badge/GitHub-Naina137-181717?style=for-the-badge&logo=github&logoColor=white)](https://github.com/Naina137)
+&nbsp;
+[![Email](https://img.shields.io/badge/Email-nainaguptaias407@gmail.com-EA4335?style=for-the-badge&logo=gmail&logoColor=white)](mailto:nainaguptaias407@gmail.com)
+
+</div>
 

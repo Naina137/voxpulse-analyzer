@@ -274,16 +274,20 @@ textarea {
   position: relative;
   width: 100%;
   aspect-ratio: 4 / 3;
+  max-height: 520px;
   background: #04070d;
   border-radius: 12px;
   overflow: hidden;
   border: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .video-stage video {
   width: 100%;
   height: 100%;
-  object-fit: cover;
+  object-fit: contain;
   transform: scaleX(-1);
   display: block;
 }

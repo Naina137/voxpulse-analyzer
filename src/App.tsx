@@ -105,6 +105,7 @@ export function App() {
   const [currentQIdx, setCurrentQIdx] = useState(0);
   const [customQuestionInput, setCustomQuestionInput] = useState('');
   const [results, setResults] = useState<QuestionResult[]>([]);
+  const [videoAspect, setVideoAspect] = useState<string>('4 / 3');
 
   const [demoArousalLevel, setDemoArousalLevel] = useState<number>(22);
 
@@ -408,6 +409,9 @@ export function App() {
       if (videoRef.current) {
         videoRef.current.srcObject = stream;
         await videoRef.current.play();
+        if (videoRef.current.videoWidth > 0 && videoRef.current.videoHeight > 0) {
+          setVideoAspect(`${videoRef.current.videoWidth} / ${videoRef.current.videoHeight}`);
+        }
       }
 
       const audioEngine = new AudioStressAnalyzer();
@@ -664,11 +668,17 @@ export function App() {
               </span>
             </div>
 
-            <div className="video-stage">
+            <div className="video-stage" style={{ aspectRatio: sensorsReady && sensorMode === 'live' ? videoAspect : '4 / 3' }}>
               <video
                 ref={videoRef}
                 muted
                 playsInline
+                onLoadedMetadata={(e) => {
+                  const v = e.currentTarget;
+                  if (v.videoWidth > 0 && v.videoHeight > 0) {
+                    setVideoAspect(`${v.videoWidth} / ${v.videoHeight}`);
+                  }
+                }}
                 style={{ display: sensorsReady && sensorMode === 'live' ? 'block' : 'none' }}
               />
 
