@@ -4,6 +4,9 @@
 
 **Real-Time Multi-Signal Vocal Tone Credibility, Optical Pulse (rPPG), Cognitive Load & Biofeedback Studio**
 
+🚀 **Live Demo:** [https://voxpulse-analyzer-421q.onrender.com](https://voxpulse-analyzer-421q.onrender.com)
+
+[![Live Demo](https://img.shields.io/badge/Live_Demo-Render-46E3B7?style=for-the-badge&logo=render&logoColor=080c14)](https://voxpulse-analyzer-421q.onrender.com)
 ![React](https://img.shields.io/badge/React-19-22d3ee?style=for-the-badge&logo=react&logoColor=080c14)
 ![TypeScript](https://img.shields.io/badge/TypeScript-Strict-3178c6?style=for-the-badge&logo=typescript&logoColor=white)
 ![Vite](https://img.shields.io/badge/Vite-8-646cff?style=for-the-badge&logo=vite&logoColor=white)
@@ -194,6 +197,8 @@ Runs `tsc --noEmit && vite build` to output an optimized static bundle in `dist/
 ---
 
 ## ☁️ Deploy on Render (1-Click Blueprint or Static Site)
+
+🌐 **Live Demo:** [https://voxpulse-analyzer-421q.onrender.com](https://voxpulse-analyzer-421q.onrender.com)
 
 Because **VoxPulse** uses Camera (`getUserMedia`), Microphone (Web Audio), and Web Bluetooth, deploying to **Render** automatically provides **HTTPS**, enabling full sensor access on both desktop and mobile browsers.
 
